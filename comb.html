@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combination Selection Form</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #ebe7e7;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 120px;
+    height: 80px;
+    border-radius: 8px;
+}
+
+.logo h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    gap: 300px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+nav a:hover {
+    background: #d4d4d4;
+}
+
+.right-nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: #b91c1c;
+    transition: background 0.2s ease;
+}
+
+.right-nav a:hover {
+    background: #a01818;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #58585a, #111111);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 120px;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+select, button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+    display: none;
+}
+
+.success {
+    color: green;
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+}
+
+button {
+    background: #667eea;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+button:disabled {
+    background: gray;
+    cursor: not-allowed;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="dash.html"><img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga Logo" /></a>
+        
+    </div>
+    <nav>
+        <a href="dash.html">Home</a>
+        <a href="comb.html">Combination</a>
+        <a href="contact.html">Contact</a>
+        <a href="service.html">Service</a>
+    </nav>
+    <div class="right-nav">
+        <a href="login.html">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+<h1>Combination Selection</h1>
+
+<div class="form-group">
+<label>Combination</label>
+<select id="combination">
+<option value="">Select</option>
+<option value="accounting">Accounting</option>
+<option value="software">Software</option>
+<option value="tourism">Tourism</option>
+</select>
+<div class="error" id="combError">Please select combination</div>
+</div>
+
+<div class="form-group" id="levelGroup" style="display:none;">
+<label>Level</label>
+<select id="level"></select>
+<div class="error" id="levelError">Please select level</div>
+</div>
+
+<div class="form-group" id="subjectGroup" style="display:none;">
+<label>Subject</label>
+<select id="subject">
+<option value="">Select</option>
+<option>JavaScript</option>
+<option>Python</option>
+<option>PHP</option>
+<option>Java</option>
+</select>
+<div class="error" id="subjectError">Please select subject</div>
+</div>
+
+<button id="submitBtn" disabled><a href="pay.html">Submit</a></button>
+
+<div class="success" id="successMsg">Saved successfully!</div>
+</div>
+
+<script>
+const combination = document.getElementById("combination");
+const level = document.getElementById("level");
+const subject = document.getElementById("subject");
+
+const levelGroup = document.getElementById("levelGroup");
+const subjectGroup = document.getElementById("subjectGroup");
+const submitBtn = document.getElementById("submitBtn");
+
+const levelOptions = {
+    accounting: ["S4", "S5", "S6"],
+    software: ["L3", "L4", "L5"],
+    tourism: ["L3", "L4", "L5"]
+};
+
+const subjectOptions = {
+    accounting: {
+        S4: ["Accounting Basics", "Business Math"],
+        S5: ["Financial Accounting", "Cost Accounting"],
+        S6: ["Advanced Accounting", "Auditing"]
+    },
+    software: {
+        L3: ["game in vue", "javascript","web development","graphic design","version control","ui/ux design"],
+        L4: ["JavaScript", "Python"],
+        L5: ["Software Engineering", "Project Development"]
+    },
+    tourism: {
+        L3: ["Tourism Basics", "Hospitality"],
+        L4: ["Travel Management", "Event Planning"],
+        L5: ["Tourism Marketing", "Sustainable Tourism"]
+    }
+};
+
+window.addEventListener("load", () => {
+    resetForm();
+});
+
+combination.addEventListener("change", () => {
+    resetLevelAndSubject();
+    if (combination.value) {
+        loadLevels(combination.value);
+    }
+    toggleVisibility();
+});
+
+level.addEventListener("change", () => {
+    loadSubjects(combination.value, level.value);
+    toggleVisibility();
+});
+
+subject.addEventListener("change", toggleVisibility);
+
+function resetForm() {
+    combination.value = "";
+    level.value = "";
+    subject.value = "";
+    levelGroup.style.display = "none";
+    subjectGroup.style.display = "none";
+    submitBtn.disabled = true;
+}
+
+function resetLevelAndSubject() {
+    level.innerHTML = '<option value="">Select</option>';
+    subject.innerHTML = '<option value="">Select</option>';
+    levelGroup.style.display = "none";
+    subjectGroup.style.display = "none";
+}
+
+function loadLevels(value) {
+    const levels = levelOptions[value];
+    if (!levels) return;
+
+    levelGroup.style.display = "block";
+    level.innerHTML = '<option value="">Select</option>';
+    subject.innerHTML = '<option value="">Select</option>';
+    subjectGroup.style.display = "none";
+
+    levels.forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l;
+        opt.textContent = l;
+        level.appendChild(opt);
+    });
+}
+
+function loadSubjects(combinationValue, levelValue) {
+    if (!combinationValue || !levelValue) {
+        subjectGroup.style.display = "none";
+        subject.innerHTML = '<option value="">Select</option>';
+        return;
+    }
+
+    const subjects = subjectOptions[combinationValue]?.[levelValue] || [];
+    subjectGroup.style.display = "block";
+    subject.innerHTML = '<option value="">Select</option>';
+
+    subjects.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        subject.appendChild(opt);
+    });
+}
+
+function toggleVisibility() {
+    submitBtn.disabled = !(combination.value && level.value && subject.value);
+}
+
+function getCurrentUser() {
+    return localStorage.getItem('currentUser');
+}
+
+submitBtn.addEventListener("click", () => {
+    let valid = true;
+    const currentUser = getCurrentUser();
+
+    if (!combination.value) {
+        showError("combError");
+        valid = false;
+    }
+    if (!level.value) {
+        showError("levelError");
+        valid = false;
+    }
+    if (!subject.value) {
+        showError("subjectError");
+        valid = false;
+    }
+
+    if (!valid) return;
+    if (!currentUser) {
+        alert('Please login before selecting a course.');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    const accessData = {
+        combination: combination.value,
+        level: level.value,
+        subject: subject.value,
+        timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem(`lessonAccess_${currentUser}`, JSON.stringify(accessData));
+
+    document.getElementById("successMsg").style.display = "block";
+    console.log("Saved:", accessData);
+    
+    setTimeout(() => {
+        window.location.href = "access.html";
+    }, 1500);
+});
+
+function showError(id) {
+    const el = document.getElementById(id);
+    el.style.display = "block";
+    setTimeout(() => el.style.display = "none", 2000);
+}
+</script>
+
+</body>
+</html>

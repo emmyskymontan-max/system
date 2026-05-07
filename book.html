@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Book - Cobanga E-Learning</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 32px;
+            background: rgba(15, 23, 42, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .logo img {
+            width: 100px;
+            border-radius: 12px;
+        }
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        nav {
+            display: flex;
+            gap: 200px;
+        }
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        nav a:hover {
+            color: #fff;
+        }
+        .page {
+            max-width: 1180px;
+            margin: 32px auto;
+            padding: 0 24px 40px;
+        }
+        .book-shell {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 28px;
+            box-shadow: 0 40px 120px rgba(15, 23, 42, 0.45);
+            overflow: hidden;
+        }
+        .book-cover {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 0;
+        }
+        .cover-left {
+            background: linear-gradient(180deg, #2563eb 0%, #0f172a 100%);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cover-left h2 {
+            color: #fff;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            line-height: 1.05;
+        }
+        .cover-left p {
+            color: #cbd5e1;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        .book-meta {
+            display: grid;
+            gap: 14px;
+        }
+        .book-meta span {
+            display: block;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+        .book-meta strong {
+            color: #fff;
+            font-size: 1.05rem;
+        }
+        .cover-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            border: none;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .btn.primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+        .btn.secondary {
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .cover-right {
+            padding: 40px 40px;
+            display: grid;
+            gap: 20px;
+        }
+        .chapter-list {
+            background: rgba(255,255,255,0.05);
+            border-radius: 22px;
+            padding: 30px;
+            border: 1px solid rgba(148,163,184,0.16);
+        }
+        .chapter-list h3,
+        .chapter-list h4 {
+            color: #f8fafc;
+            margin-bottom: 14px;
+        }
+        .chapter {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            padding: 18px 16px;
+            border-bottom: 1px solid rgba(148,163,184,0.12);
+        }
+        .chapter:last-child {
+            border-bottom: none;
+        }
+        .chapter-title {
+            color: #e2e8f0;
+            font-weight: 700;
+        }
+        .chapter-meta {
+            display: flex;
+            gap: 12px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+        .chapter-badge {
+            background: rgba(56,189,248,0.14);
+            color: #bfdbfe;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 120px 20px;
+        }
+        .empty-state h2 {
+            color: #fff;
+            margin-bottom: 18px;
+        }
+        .empty-state p {
+            color: #cbd5e1;
+            margin-bottom: 26px;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        .empty-state a {
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 14px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .chapter-note {
+            background: rgba(255,255,255,0.05);
+            border-radius: 22px;
+            padding: 30px;
+            border: 1px solid rgba(148,163,184,0.16);
+            margin-top: 20px;
+        }
+        .chapter-note h4 {
+            color: #f8fafc;
+            margin-bottom: 14px;
+        }
+        .chapter-note p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+        .chapter-button {
+            background: rgba(56,189,248,0.16);
+            color: #38bdf8;
+            border-radius: 999px;
+            padding: 10px 18px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            text-align: center;
+            transition: background 0.2s ease;
+        }
+        .chapter-button:hover {
+            background: rgba(56,189,248,0.28);
+            color: #38bdf8;
+        }
+        @media (max-width: 980px) {
+            .book-cover {
+                grid-template-columns: 1fr;
+            }
+            .cover-left, .cover-right {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="timer" style="
+position:fixed;
+top:15px;
+right:15px;
+background:#ef4444;
+color:white;
+padding:10px 15px;
+border-radius:8px;
+font-weight:bold;
+z-index:999;">
+40:00
+</div>
+<header>
+    <div class="header-left">
+        <div class="logo">
+            <a href="dash.html"><img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga Logo"></a>
+        </div>
+        <div>
+            <h1>Course Book</h1>
+        </div>
+    </div>
+    <nav>
+        <a href="dash.html">Dashboard</a>
+        <a href="access.html">My Access</a>
+        <a href="comb.html">Combo</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<div class="page">
+    <div id="bookContainer" class="book-shell">
+        <div class="cover-left">
+            <div>
+                <span class="book-tag" style="color:#cbd5e1;letter-spacing:0.2em;text-transform:uppercase;font-size:0.8rem;">Course Material</span>
+                <h2 id="bookTitle">Your Course Book</h2>
+                <p id="bookDescription">Open the selected subject and start learning from the mock course book content.</p>
+            </div>
+            <div class="book-meta">
+                <span><strong id="programName">Program</strong></span>
+                <span><strong id="levelName">Level</strong></span>
+                <span><strong id="subjectName">Subject</strong></span>
+            </div>
+            <div class="cover-actions">
+                <a href="access.html" class="btn secondary">Back to Access</a>
+                <a href="dash.html" class="btn primary">Go to Dashboard</a>
+            </div>
+        </div>
+        <div class="cover-right">
+            <div class="chapter-list">
+                <h3>Chapters in this subject</h3>
+                <div id="chapterList"></div>
+            </div>
+            <div class="chapter-list">
+                <h4>About this book</h4>
+                <p id="bookSummary" style="color:#cbd5e1;line-height:1.8;">This mock book page includes chapter previews, a summary of the selected course, and the material you can explore after payment.</p>
+            </div>
+            <div class="chapter-note" id="chapterNote">
+                <h4 id="chapterNoteTitle">Chapter Notes</h4>
+                <p id="chapterNoteText">Click Read on any chapter to view its notes here.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const chapterSets = {
+        'Accounting Basics': [
+            { title: 'Introduction to Accounting', length: '12 min' },
+            { title: 'Understanding Financial Statements', length: '18 min' },
+            { title: 'Basic Ledger Entries', length: '16 min' },
+            { title: 'Budget Planning Essentials', length: '14 min' }
+        ],
+        'Business Math': [
+            { title: 'Numbers and Operations', length: '15 min' },
+            { title: 'Statistics for Business', length: '17 min' },
+            { title: 'Interest and Loans', length: '13 min' },
+            { title: 'Profit Analysis', length: '11 min' }
+        ],
+        'Financial Accounting': [
+            { title: 'Accounting Principles', length: '16 min' },
+            { title: 'Journal Entries', length: '19 min' },
+            { title: 'Balance Sheet Basics', length: '15 min' },
+            { title: 'Accounting Ethics', length: '12 min' }
+        ],
+        'Cost Accounting': [
+            { title: 'Cost Types & Behavior', length: '14 min' },
+            { title: 'Budgeting Tools', length: '18 min' },
+            { title: 'Cost Control Methods', length: '16 min' },
+            { title: 'Decision Making', length: '13 min' }
+        ],
+        'Advanced Accounting': [
+            { title: 'Consolidation Techniques', length: '20 min' },
+            { title: 'International Standards', length: '18 min' },
+            { title: 'Financial Analysis', length: '16 min' },
+            { title: 'Audit Procedures', length: '15 min' }
+        ],
+        'Auditing': [
+            { title: 'Audit Planning', length: '14 min' },
+            { title: 'Internal Controls', length: '17 min' },
+            { title: 'Risk Assessment', length: '16 min' },
+            { title: 'Reporting Results', length: '15 min' }
+        ],
+        'game in vue': [
+            { title: 'Vue Setup for Games', length: '15 min' },
+            { title: 'Character Movement', length: '17 min' },
+            { title: 'Interactive UI', length: '16 min' },
+            { title: 'Deploying the Game', length: '14 min' }
+        ],
+        'javascript': [
+            { title: 'JS Basics Review', length: '12 min' },
+            { title: 'DOM Interactions', length: '14 min' },
+            { title: 'Event Handling', length: '15 min' },
+            { title: 'Mini Project', length: '18 min' }
+        ],
+        'JavaScript': [
+            { title: 'Modern JS Overview', length: '15 min' },
+            { title: 'Async Programming', length: '18 min' },
+            { title: 'APIs & Fetch', length: '16 min' },
+            { title: 'Project Demo', length: '14 min' }
+        ],
+        'Python': [
+            { title: 'Python Syntax', length: '14 min' },
+            { title: 'Data Structures', length: '17 min' },
+            { title: 'Functions & Modules', length: '16 min' },
+            { title: 'Build a Script', length: '15 min' }
+        ],
+        'Software Engineering': [
+            { title: 'Software Lifecycle', length: '13 min' },
+            { title: 'Design Patterns', length: '18 min' },
+            { title: 'Testing Strategies', length: '16 min' },
+            { title: 'Deployment', length: '14 min' }
+        ],
+        'Project Development': [
+            { title: 'Project Planning', length: '14 min' },
+            { title: 'Team Collaboration', length: '15 min' },
+            { title: 'Delivery & Review', length: '17 min' },
+            { title: 'Case Study', length: '16 min' }
+        ],
+        'Tourism Basics': [
+            { title: 'Travel Industry Overview', length: '13 min' },
+            { title: 'Customer Service', length: '15 min' },
+            { title: 'Tour Planning', length: '16 min' },
+            { title: 'Tourism Marketing', length: '14 min' }
+        ],
+        'Hospitality': [
+            { title: 'Hotel Operations', length: '14 min' },
+            { title: 'Guest Experience', length: '16 min' },
+            { title: 'Service Quality', length: '15 min' },
+            { title: 'Industry Trends', length: '13 min' }
+        ],
+        'Travel Management': [
+            { title: 'Travel Itineraries', length: '15 min' },
+            { title: 'Booking Systems', length: '17 min' },
+            { title: 'Budget Travel', length: '14 min' },
+            { title: 'Legal Requirements', length: '13 min' }
+        ],
+        'Event Planning': [
+            { title: 'Event Concepts', length: '14 min' },
+            { title: 'Logistics', length: '16 min' },
+            { title: 'Vendor Management', length: '15 min' },
+            { title: 'Promotion', length: '14 min' }
+        ],
+        'Tourism Marketing': [
+            { title: 'Brand Positioning', length: '15 min' },
+            { title: 'Digital Campaigns', length: '17 min' },
+            { title: 'Audience Targeting', length: '16 min' },
+            { title: 'Campaign Review', length: '14 min' }
+        ],
+        'Sustainable Tourism': [
+            { title: 'Eco-friendly Travel', length: '13 min' },
+            { title: 'Local Partnerships', length: '15 min' },
+            { title: 'Sustainability Principles', length: '16 min' },
+            { title: 'Future of Tourism', length: '14 min' }
+        ]
+    };
+
+    const chapterNotes = {};
+    Object.keys(chapterSets).forEach(subject => {
+        chapterNotes[subject] = chapterSets[subject].map(chapter => `Notes for ${chapter.title}: This chapter covers ${chapter.title.toLowerCase()} in the context of ${subject}. Read carefully and use the exercises to deepen your understanding.`);
+    });
+
+    function getCurrentUser() {
+        return localStorage.getItem('currentUser');
+    }
+
+    function loadBookPage() {
+        const currentUser = getCurrentUser();
+        const raw = currentUser ? localStorage.getItem(`lessonAccess_${currentUser}`) : null;
+        const container = document.getElementById('bookContainer');
+
+        if (!raw) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h2>No course available yet</h2>
+                    <p>It looks like you haven't selected and paid for a course yet. Complete the process in the selection and payment pages to access this mock course book.</p>
+                    <a href="comb.html">Choose a course</a>
+                </div>
+            `;
+            return;
+        }
+
+        let accessInfo;
+        try {
+            accessInfo = JSON.parse(raw);
+        } catch (error) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h2>Unable to read your course data</h2>
+                    <p>Please go back to the selection page and submit your course choice again.</p>
+                    <a href="comb.html">Choose a course</a>
+                </div>
+            `;
+            return;
+        }
+
+        const subject = accessInfo.subject || 'Your Subject';
+        const program = accessInfo.combination || 'Program';
+        const level = accessInfo.level || 'Level';
+
+        document.getElementById('bookTitle').textContent = `${subject} Course Book`;
+        document.getElementById('bookDescription').textContent = `Explore a book-style view for the selected subject ${subject}. This page shows a mock course outline and chapter previews for your paid course.`;
+        document.getElementById('programName').textContent = `Program: ${program}`;
+        document.getElementById('levelName').textContent = `Level: ${level}`;
+        document.getElementById('subjectName').textContent = `Subject: ${subject}`;
+        document.getElementById('bookSummary').textContent = `This mock book presents the subject as a structured learning guide. Each chapter represents a lesson in the course, with practical exercises and concepts to help you learn ${subject}.`;
+
+        const chapterList = document.getElementById('chapterList');
+        const chapters = chapterSets[subject] || [
+            { title: 'Overview', length: '10 min' },
+            { title: 'Core Concepts', length: '12 min' },
+            { title: 'Practice Session', length: '14 min' },
+            { title: 'Next Steps', length: '11 min' }
+        ];
+
+        chapterList.innerHTML = chapters.map((chapter, index) => `
+            <div class="chapter">
+                <div>
+                    <div class="chapter-title">Chapter ${index + 1}: ${chapter.title}</div>
+                    <div class="chapter-meta"><span>${subject}</span><span>${chapter.length}</span></div>
+                </div>
+              <a href="#" class="chapter-button" data-index="${index}">Read</a>
+            </div>
+        `).join('');
+
+     chapterList.querySelectorAll('.chapter-button').forEach(button => {
+    button.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const chapterIndex = Number(this.dataset.index);
+
+        // SAVE LESSON TIME (🔥 CORE FEATURE)
+        localStorage.setItem("lessonStartTime", Date.now());
+        localStorage.setItem("lessonDuration", 40 * 60 * 1000); // 40 minutes
+        localStorage.setItem("currentLesson", chapterIndex);
+        localStorage.setItem("currentSubject", subject);
+
+        // OPEN LESSON PAGE
+       // 🔥 SMART ROUTING BASED ON SUBJECT
+let nextPage = "page.html"; // default
+
+const sub = subject.toLowerCase();
+
+// conditions
+if (sub.includes("game")) {
+    nextPage = "game.html";
+} 
+else if (sub.includes("javascript")) {
+    nextPage = "page.html";
+} 
+else if (sub.includes("graphic")) {
+    nextPage = "graphic.html";
+} 
+else if (sub.includes("ui/ux") || sub.includes("ux")) {
+    nextPage = "ux.html";
+}
+
+// OPEN CORRECT PAGE
+window.location.href = nextPage;
+    });
+});
+    }
+
+    function showChapterNote(subject, index, chapter) {
+        const noteText = (chapterNotes[subject] && chapterNotes[subject][index]) || `Notes for ${chapter.title}: This chapter provides an introduction to the key concepts.`;
+        document.getElementById('chapterNoteTitle').textContent = `${chapter.title} Notes`;
+        document.getElementById('chapterNoteText').textContent = noteText;
+    }
+
+    window.addEventListener('load', loadBookPage);
+</script>
+<script>
+// ================= CHECK TIME =================
+function checkLessonTime() {
+    const start = localStorage.getItem("lessonStartTime");
+    const duration = localStorage.getItem("lessonDuration");
+
+    if (!start || !duration) return;
+
+    const now = Date.now();
+    const timePassed = now - start;
+
+    if (timePassed >= duration) {
+        alert("⏰ Igihe cy'isomo kirarangiye (40 min)");
+
+        localStorage.removeItem("lessonStartTime");
+
+        window.location.href = "book.html";
+    }
+}
+
+setInterval(checkLessonTime, 1000);
+
+
+// ================= COUNTDOWN =================
+function updateTimer() {
+    const start = localStorage.getItem("lessonStartTime");
+    const duration = localStorage.getItem("lessonDuration");
+
+    if (!start || !duration) return;
+
+    const now = Date.now();
+    const remaining = duration - (now - start);
+
+    if (remaining <= 0) return;
+
+    const minutes = Math.floor(remaining / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    document.getElementById("timer").innerText =
+        `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+}
+
+setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>

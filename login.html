@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💻Cobanga e-learning</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+     background: linear-gradient(135deg, #58585a, #111111);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .page {
+      width: min(1200px, 100%);
+      background-image: url();
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: stretch;
+      min-height: 620px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0e;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+      min-height: 610px;
+      padding-top: 0cm;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      padding-top: 0cm;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      padding-top: 0cm;
+      
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.55));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      color: #f8fafc;
+    }
+
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-brand img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .hero-brand h1 {
+      font-size: 2.3rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-text {
+      font-size: 2.6rem;
+      line-height: 1.05;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      max-width: 420px;
+      font-size: 1rem;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+
+    .card {
+      
+      background: #eceef1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 42px 34px;
+      min-height: 100%;
+    }
+
+    .card-inner {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .card-logo {
+      width: 108px;
+      height: 108px;
+      border-radius: 18px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-logo img {
+      width: 74px;
+      height: auto;
+    }
+
+    .card-title {
+      width: 100%;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-inner h2 {
+      width: 100%;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .field {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #111827;
+        text-align: center;
+    }
+
+    .field input {
+        width: 100%;
+      height: 50px;
+      border-radius: 10px;
+    }
+
+    .button-row {
+      width: 100%;
+      display: flex;
+      gap: 18px;
+    }
+
+    .button {
+      flex: 1;
+      border: 0;
+      border-radius: 15px;
+      padding: 16px 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .button.blue {
+      background: #3b4df8;
+    }
+
+    .button.green {
+      background: #10b981;
+    }
+
+    .forgot-password {
+      color: #007bff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: block;
+      text-align: center;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      color: black;
+      padding: 20px;
+      border: 1px solid #ccc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      z-index: 1000;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .popup button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .popup .save-btn {
+      background: #10b981;
+      color: white;
+    }
+
+    .popup .never-btn {
+      background: #f44336;
+      color: white;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <section class="hero">
+      <div class="hero-image">
+        <img src="c:\Users\EMMY\Downloads\c778233d-93f9-4b4a-becb-fb0c90289489.png" alt="School building" />
+      </div>
+      <div class="hero-content">
+        <div class="hero-brand">
+          
+          <div>
+            <div style="font-size:0.9rem; text-transform: uppercase; letter-spacing: 0.18em; opacity:0.85;">
+              Cobanga School
+            </div>
+          </div>
+        </div>
+        <div class="hero-text">.</div>
+        <p class="hero-subtitle">
+        
+        </p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="card-inner">
+        <div class="card-logo">
+         <a href="adminlod.html"> <img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga badge" /></a>
+        </div>
+        <h2>Welcome to Cobanga E-Learning System</h2>
+        <div class="card-title">Login</div>
+        <div class="field">
+          <label>USERNAME</label>
+          <input type="text" id="username" placeholder="Enter your username" />
+        </div>
+        <div class="field">
+          <label>PASSWORD</label>
+          <input type="password" id="password" placeholder="Enter your password" />
+        </div>
+        <div class="button-row">
+          <button type="button" class="button blue" onclick="validateLogin()">LOGIN</button>
+          <button class="button green"><a href="reg.html">REGISTER</a></button>
+         
+        </div>
+        <a href="forget.html" class="forgot-password">Forgot Password?</a>
+      </div>
+      <div id="savePasswordPopup" class="popup" style="display:none;">
+        <p>Do you want to save your password?</p>
+        <button class="save-btn" onclick="savePassword()">Save</button>
+        <button class="never-btn" onclick="neverSave()">Never</button>
+      </div>
+    </aside>
+  </div>
+  <script>
+    let currentLoginUser = null;
+function validateLogin() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if (username === '' || password === '') {
+    alert("Please enter username and password!");
+    return;
+  }
+
+  // Get users from storage
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  // Check if user exists
+  const validUser = users.find(user => 
+    user.username === username && user.password === password
+  );
+
+  if (!validUser) {
+    alert("Invalid login! Please register first.");
+    return;
+  }
+
+  // Save current user
+  localStorage.setItem('currentUser', username);
+
+  alert("Login successful!");
+
+  // Go to dashboard
+  window.location.href = "dash.html";
+}
+
+    function savePassword() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      localStorage.setItem('savedUsername', username);
+      localStorage.setItem('savedPassword', password);
+      alert('Password saved!');
+      completeLogin();
+    }
+
+    function neverSave() {
+      completeLogin();
+    }
+
+    function completeLogin() {
+      hidePopup();
+      window.location.href = 'dash.html';
+    }
+
+    function hidePopup() {
+      document.getElementById('savePasswordPopup').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

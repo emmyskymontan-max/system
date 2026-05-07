@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #111, #444);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .box {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #3b4df8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2f3be0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Admin Login</h2>
+  <input type="password" id="adminPass" placeholder="Enter admin password">
+  <button onclick="loginAdmin()"><a href="admin.html">LOGIN</a></button>
+</div>
+
+<script>
+  function loginAdmin() {
+    const password = document.getElementById("adminPass").value;
+
+    const adminPassword = "admin123"; // hindura hano
+
+    if (password === "") {
+      alert("Enter password!");
+      return;
+    }
+
+    if (password === adminPassword) {
+      // save admin session
+      sessionStorage.setItem("isAdmin", "true");
+
+      alert("Welcome Admin!");
+      window.location.href = "admin.html";
+    } else {
+      alert("Wrong password!");
+    }
+  }
+</script>
+
+</body>
+</html>

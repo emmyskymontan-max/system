@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Lesson Access - Cobanga E-Learning</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #ebe7e7;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 120px;
+            height: 80px;
+            border-radius: 8px;
+        }
+
+        .logo h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        nav {
+            display: flex;
+            gap: 300px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        nav a:hover {
+            background: #d4d4d4;
+        }
+
+        .right-nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background-color: #b91c1c;
+            transition: background 0.2s ease;
+        }
+
+        .right-nav a:hover {
+            background: #a01818;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #58585a, #111111);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 120px;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .access-card {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 48px;
+        }
+
+        h1 {
+            color: #111827;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .access-details {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #666;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            color: #111827;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .access-info {
+            background: #e6f8ed;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .access-info p {
+            color: #1b5e20;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn.primary {
+            background: #667eea;
+            color: white;
+            min-width: 250px;
+        }
+
+        .btn.primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn.secondary {
+            background: #e0e0e0;
+            color: #333;
+            min-width: 150px;
+        }
+
+        .btn.secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+        }
+
+        .empty-state p {
+            margin-bottom: 20px;
+        }
+
+        .lesson-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .lesson-list h3 {
+            color: #111827;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .lesson-item {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lesson-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .lesson-item strong {
+            color: #111827;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .lesson-item span {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+
+        .choices-container {
+            margin: 40px 0;
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .choices-section {
+            margin-bottom: 30px;
+        }
+
+        .choices-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .choices-section h3 {
+            color: #111827;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .choice-item {
+            background: #fff;
+            border: 2px solid #ddd;
+            padding: 12px 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.2s ease;
+        }
+
+        .choice-item.selected-choice {
+            background: #e6f8ed;
+            border-color: #28a745;
+            color: #1b5e20;
+            font-weight: 700;
+        }
+
+        .other-choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .other-choice-item {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: #999;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lock-icon {
+            font-size: 16px;
+        }
+
+        .upgrade-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        @media (max-width: 768px) {
+            .access-card {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            nav {
+                gap: 50px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .choices-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <a href="dash.html"><img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga Logo" /></a>
+    </div>
+    <nav>
+        <a href="dash.html">Home</a>
+        <a href="comb.html">Combination</a>
+        <a href="#">Contact</a>
+        <a href="#">Service</a>
+    </nav>
+    <div class="right-nav">
+        <a href="login.html">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="access-card">
+        <div id="contentArea">
+            <div class="loading">Loading your access information...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data options from comb.html
+    const levelOptions = {
+        accounting: ["S4", "S5", "S6"],
+        software: ["L3", "L4", "L5"],
+        tourism: ["L3", "L4", "L5"]
+    };
+
+    const subjectOptions = {
+        accounting: {
+            S4: ["Accounting Basics", "Business Math"],
+            S5: ["Financial Accounting", "Cost Accounting"],
+            S6: ["Advanced Accounting", "Auditing"]
+        },
+        software: {
+            L3: ["game in vue", "javascript"],
+            L4: ["JavaScript", "Python"],
+            L5: ["Software Engineering", "Project Development"]
+        },
+        tourism: {
+            L3: ["Tourism Basics", "Hospitality"],
+            L4: ["Travel Management", "Event Planning"],
+            L5: ["Tourism Marketing", "Sustainable Tourism"]
+        }
+    };
+
+    function getCurrentUser() {
+        return localStorage.getItem('currentUser');
+    }
+
+    function loadAccessData() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+            displayNoAccess();
+            return;
+        }
+
+        const paymentCompleted = localStorage.getItem(`paymentCompleted_${currentUser}`);
+        const data = localStorage.getItem(`lessonAccess_${currentUser}`);
+        
+        if (!paymentCompleted || paymentCompleted !== 'true' || !data) {
+            displayNoAccess();
+            return;
+        }
+
+        try {
+            const accessInfo = JSON.parse(data);
+            displayAccessSuccess(accessInfo);
+        } catch (error) {
+            console.error('Error loading access data:', error);
+            displayNoAccess();
+        }
+    }
+
+    function displayAccessSuccess(data) {
+        const contentArea = document.getElementById('contentArea');
+        const selectedCombo = data.combination.toLowerCase();
+        const availableLevels = levelOptions[selectedCombo] || [];
+        const availableSubjects = subjectOptions[selectedCombo]?.[data.level] || [];
+        
+        // Get all subjects in this program
+        const allSubjectsInProgram = Object.values(subjectOptions[selectedCombo] || {}).flat();
+        const otherSubjects = allSubjectsInProgram.filter(s => s !== data.subject);
+        
+        let levelsHtml = availableLevels.map(lv => `
+            <div class="choice-item ${lv === data.level ? 'selected-choice' : ''}">
+                ${lv === data.level ? '✓ ' : ''}${lv}
+            </div>
+        `).join('');
+        
+        let subjectsHtml = availableSubjects.map(subj => `
+            <div class="choice-item ${subj === data.subject ? 'selected-choice' : ''}">
+                ${subj === data.subject ? '✓ ' : ''}${subj}
+            </div>
+        `).join('');
+        
+        let otherSubjectsHtml = otherSubjects.length > 0 ? otherSubjects.map(subj => `
+            <div class="other-choice-item">
+                <span class="lock-icon">🔒</span> ${subj} <span class="upgrade-badge">Upgrade to unlock</span>
+            </div>
+        `).join('') : '<p style="color: #999;">No other courses available</p>';
+        
+        contentArea.innerHTML = `
+            <div class="success-icon">✓</div>
+            <h1>Access Granted!</h1>
+            <p class="subtitle">Your payment has been processed successfully</p>
+
+            <div class="access-details">
+                <div class="detail-row">
+                    <span class="detail-label">Program</span>
+                    <span class="detail-value">${escapeHtml(data.combination)}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Level</span>
+                    <span class="detail-value">${escapeHtml(data.level)}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Subject</span>
+                    <span class="detail-value">${escapeHtml(data.subject)}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Access Date</span>
+                    <span class="detail-value">${formatDate(data.timestamp)}</span>
+                </div>
+            </div>
+
+            <div class="access-info">
+                <p>✓ You now have full access to all lessons in <strong>${escapeHtml(data.subject)}</strong></p>
+                <p style="margin-top: 10px;">✓ You can access this course anytime from your dashboard</p>
+            </div>
+
+            <div class="choices-container">
+                <div class="choices-section">
+                    <h3>Available Levels in ${escapeHtml(data.combination )}</h3>
+                    <div class="choices-grid">
+                        ${levelsHtml}
+                    </div>
+                </div>
+
+                <div class="choices-section">
+                    <h3>Subjects in Level ${escapeHtml(data.level)}</h3>
+                    <div class="choices-grid">
+                        ${subjectsHtml}
+                    </div>
+                </div>
+
+                <div class="choices-section">
+                    <h3>Other Courses in ${escapeHtml(data.combination)}</h3>
+                    <div class="other-choices-list">
+                        ${otherSubjectsHtml}
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-list">
+                <h3>What's Included:</h3>
+               <a href="https://youtu.be/W6NZfCO5SIk"> <div class="lesson-item">
+                    <strong>📚 Video Tutorials</strong>
+                    <span>Comprehensive video lessons covering all topics</span>
+                </div></a>
+                <div class="lesson-item">
+                    <strong>📝 Lesson Materials</strong>
+                    <span>Downloadable notes and resources</span>
+                </div>
+              <a href="https://www.w3schools.com/html/html_exercises.asp"> <div class="lesson-item">
+                    <strong>✏️ Assignments & Quizzes</strong>
+                    <span>Practice exercises to test your knowledge</span>
+                </div></a>
+                <div class="lesson-item">
+                    <strong>🏆 Certificates</strong>
+                    <span>Earn certificates upon course completion</span>
+                </div>
+            </div>
+
+            <div class="button-group" style="margin-top: 40px;">
+                <a href="dash.html" class="btn primary">Go to Dashboard</a>
+                <a href="book.html" class="btn secondary">Open Book</a>
+            </div>
+        `;
+    }
+
+    function displayNoAccess() {
+        const contentArea = document.getElementById('contentArea');
+        
+        contentArea.innerHTML = `
+            <div style="font-size: 48px; margin-bottom: 20px;">ℹ️</div>
+            <h1>No Active Access</h1>
+            <p class="subtitle">You haven't selected a course yet</p>
+
+            <div class="empty-state">
+                <p>Please complete your payment and select a course to get access to lessons.</p>
+            </div>
+
+            <div class="button-group" style="margin-top: 40px;">
+                <a href="pay.html" class="btn primary">Make Payment</a>
+                <a href="dash.html" class="btn secondary">Go Home</a>
+            </div>
+        `;
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function formatDate(timestamp) {
+        if (!timestamp) return 'Today';
+        const date = new Date(timestamp);
+        return date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    // Load data when page loads
+    window.addEventListener('load', loadAccessData);
+</script>
+
+</body>
+</html>

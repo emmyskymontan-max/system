@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cobanga E-Learning - Contact</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e2e8f0;
+      margin: 0;
+      min-height: 100vh;
+    }
+     header {
+      background: #ebe7e7;
+      padding: 20px 40px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .right-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 120px;
+      height: 80px;
+      border-radius: 8px;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 200px;
+       
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #0b0c0c;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+      justify-content: space-between;
+    }
+
+    nav a.logout-btn {
+     
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    nav a.logout-btn:hover {
+      background: #afabab;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 120px 20px 40px; /* Extra top padding to account for fixed header */
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin: 0;
+    }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.2);
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+    .info-group {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .info-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .info-item h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+    .info-item p {
+      margin: 0;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .contact-form {
+      display: grid;
+      gap: 16px;
+    }
+    .contact-form label {
+      display: block;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      padding: 14px 16px;
+      font-size: 1rem;
+    }
+    .contact-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .contact-form button {
+      width: fit-content;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .contact-form button:hover {
+      background: #22d3ee;
+    }
+    footer {
+      margin-top: 36px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-nav">
+      <div class="logo">
+       <a href="dash.html"> <img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga Logo" /></a>
+  
+      </div>
+      <nav>
+        <a href="dash.html" style="padding-left: 80px;">Home</a>
+        <a href="comb.html">Combination</a>
+        <a href="access.html">My Access</a>
+        <a href="contact.html">Contact</a>
+        <a href="service.html">Service</a>
+      </nav>
+    </div>
+    <div class="right-nav">
+      <a href="login.html" class="logout-btn" onclick="logoutUser()" style="background-color: red;">Logout</a>
+    </div>
+  </header>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Contact Cobanga E-Learning</h1>
+  
+    </header>
+
+    <div class="card">
+      <h2>Contact Information</h2>
+      <div class="info-group">
+        <div class="info-item">
+          <h3>Email Support</h3>
+          <p>cobanga-elearning@ gmail.com</p>
+        </div>
+        <div class="info-item">
+          <h3>Phone</h3>
+          <p>+250 783 456 789</p>
+        </div>
+        <div class="info-item">
+          <h3>Office Hours</h3>
+          <p>Monday - Friday: 8:30 AM - 6:00 PM</p>
+        </div>
+      </div>
+
+     
+
+    <footer>
+      Cobanga E-Learning &copy; 2026. Connect with us for course support, billing questions, and technical help.
+    </footer>
+  </div>
+</body>
+</html>

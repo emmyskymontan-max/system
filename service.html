@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cobanga Services</title>
+  <style>
+    
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f7fa;
+}
+header {
+      background: #ebe7e7;
+      padding: 20px 40px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .right-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 120px;
+      height: 80px;
+      border-radius: 8px;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 200px;
+       
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+      justify-content: space-between;
+    }
+
+    nav a.logout-btn {
+     
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    nav a.logout-btn:hover {
+      background: #afabab;
+      color: #ffffff;
+    }
+    nav a:hover {
+      background: #afabab;
+      color: #ffffff;
+    }
+    .logout-btn {
+    
+        color: #ffffff;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background 0.2s ease;
+        padding: 8px 16px;}
+
+/* HERO */
+.hero {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* SERVICES */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  padding: 40px;
+  gap: 20px;
+}
+
+.service-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  padding: 40px;
+  background: #3498db;
+  color: white;
+}
+
+.cta button {
+  padding: 12px 25px;
+  border: none;
+  background: white;
+  color: #3498db;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+  </style>
+</head>
+<body>
+    <header>
+    <div class="logo-nav">
+      <div class="logo">
+       <a href="dash.html"> <img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga Logo" /></a>
+  
+      </div>
+      <nav>
+        <a href="dash.html" style="padding-left: 80px;">Home</a>
+        <a href="comb.html">Combination</a>
+        <a href="access.html">My Access</a>
+        <a href="contact.html">Contact</a>
+        <a href="service.html">Service</a>
+      </nav>
+    </div>
+    <div class="right-nav">
+      <a href="login.html" class="logout-btn" onclick="logoutUser()" style="background-color: red;">Logout</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Our Services</h1>
+    <p>Empowering your learning journey with Cobanga</p>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services">
+
+    <div class="service-card">
+      <h2>Online Courses</h2>
+      <p>Access high-quality courses anytime, anywhere.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>Mentorship</h2>
+      <p>Learn directly from industry experts and tutors.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>Certifications</h2>
+      <p>Earn recognized certificates after course completion.</p>
+    </div>
+
+    <div class="service-card">
+      <h2>Live Classes</h2>
+      <p>Join interactive live sessions with instructors.</p>
+    </div>
+
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="cta">
+    <h2>Start Learning Today</h2>
+    <a href="comb.html"><button onclick="startLearning()">Get Started</button></a>
+  </section>
+
+  <script >
+
+    function startLearning() {
+  alert("Redirecting to courses...");
+  window.location.href = "courses.html";
+}
+  </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dash | Cobanga E-Learning</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: #eef2f7;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-top: 100px;
+    }
+
+    header {
+      background: #ebe7e7;
+      padding: 20px 40px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .right-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 120px;
+      height: 80px;
+      border-radius: 8px;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 200px;
+       
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+      justify-content: space-between;
+    }
+
+    nav a.logout-btn {
+     
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+
+    nav a.logout-btn:hover {
+      background: #afabab;
+      color: #ffffff;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: calc(100vh - 200px);
+    }
+
+    main.no-image {
+      grid-template-columns: 1fr;
+    }
+
+    .image-section {
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .image-section img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    .text-section {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+      gap: 24px;
+    }
+
+    .text-section h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .text-section p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #475569;
+      max-width: 520px;
+    }
+
+    .text-section .button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      background: #10b981;
+      transition: background 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+    }
+    .logout-btn {
+    
+        color: #ffffff;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background 0.2s ease;
+        padding: 8px 16px;
+    }
+
+    .text-section .button:hover {
+      background: #0f9b75;
+    }
+
+    footer {
+      background: #111827;
+      color: #f8fafc;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      height: 100px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    .access-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+      margin: 30px 40px 0 40px;
+      display: none;
+    }
+
+    .access-card.visible {
+      display: block;
+    }
+
+    .access-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: #111827;
+    }
+
+    .access-card p {
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .access-card .access-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #d1fae5;
+      color: #065f46;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .access-card .access-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .access-card .detail-block {
+      background: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .access-card .detail-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b7280;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .access-card .detail-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .access-card .access-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .access-card .access-actions a {
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      background: #10b981;
+      transition: background 0.2s ease;
+    }
+
+    .access-card .access-actions a.secondary {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    .right-nav a{
+      text-decoration: none;
+      color: #475569;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-nav">
+      <div class="logo">
+       <a href="dash.html"> <img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga Logo" /></a>
+  
+      </div>
+      <nav>
+        <a href="dash.html" style="padding-left: 80px;">Home</a>
+        <a href="comb.html">Combination</a>
+        <a href="access.html">My Access</a>
+        <a href="contact.html">Contact</a>
+        <a href="service.html">Service</a>
+      </nav>
+    </div>
+    <div class="right-nav">
+      <a href="login.html" class="logout-btn" onclick="logoutUser()">Logout</a>
+    </div>
+  </header>
+  <main id="dashboardMain" class="no-image">
+    <div id="imageSection" class="image-section" style="display: none;">
+      <img src="c:\Users\EMMY\Downloads\stu.png" alt="Cobanga E-Learning" />
+    </div>
+    <div class="text-section">
+      <h2>Welcome to Cobanga E-Learning System</h2>
+      <p>Discover a modern platform designed to empower students with interactive tools, comprehensive courses, and collaborative learning resources. Enhance your skills and achieve your goals with Cobanga.</p>
+      <a href="comb.html" class="button">Start Now</a>
+    </div>
+  </main>
+
+  <section id="paymentAccess" class="access-card" aria-live="polite"></section>
+
+  <footer>
+    <p>&copy; 2026 Cobanga E-Learning System. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function getCurrentUser() {
+      return localStorage.getItem('currentUser');
+    }
+
+    function loadDashboardAccess() {
+      const currentUser = getCurrentUser();
+      const dataText = currentUser ? localStorage.getItem(`lessonAccess_${currentUser}`) : null;
+      const paymentCompleted = currentUser ? localStorage.getItem(`paymentCompleted_${currentUser}`) : null;
+      const accessSection = document.getElementById('paymentAccess');
+      const imageSection = document.getElementById('imageSection');
+      const dashboardMain = document.getElementById('dashboardMain');
+
+      function showImage() {
+        if (imageSection) imageSection.style.display = 'flex';
+        if (dashboardMain) dashboardMain.classList.remove('no-image');
+      }
+
+      function hideImage() {
+        if (imageSection) imageSection.style.display = 'none';
+        if (dashboardMain) dashboardMain.classList.add('no-image');
+      }
+
+      if (!currentUser || !dataText || paymentCompleted !== 'true') {
+        showImage();
+        accessSection.classList.remove('visible');
+        accessSection.innerHTML = '';
+        return;
+      }
+
+      let accessData;
+      try {
+        accessData = JSON.parse(dataText);
+      } catch (error) {
+        console.error('Invalid localStorage lessonAccess data', error);
+        showImage();
+        accessSection.classList.remove('visible');
+        accessSection.innerHTML = '';
+        return;
+      }
+
+      showImage();
+      accessSection.classList.add('visible');
+      accessSection.innerHTML = `
+        <div class="access-badge">✓ Paid Access Active</div>
+        <h3>Your Paid Course Access</h3>
+        <p>Thanks for your payment! Your dashboard now shows the course you selected and can access.</p>
+
+        <div class="access-details">
+          <div class="detail-block">
+            <span class="detail-label">Program</span>
+            <span class="detail-value">${escapeHtml(accessData.combination)}</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Level</span>
+            <span class="detail-value">${escapeHtml(accessData.level)}</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Subject</span>
+            <span class="detail-value">${escapeHtml(accessData.subject)}</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Paid on</span>
+            <span class="detail-value">${formatDate(accessData.timestamp)}</span>
+          </div>
+        </div>
+
+        <div class="access-actions">
+          <a href="access.html">View Access</a>
+          <a href="comb.html" class="secondary">Choose another course</a>
+        </div>
+      `;
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('currentUser');
+    }
+
+    function escapeHtml(value) {
+      const div = document.createElement('div');
+      div.textContent = value || '';
+      return div.innerHTML;
+    }
+
+    function formatDate(value) {
+      if (!value) return 'Today';
+      const date = new Date(value);
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+
+    window.addEventListener('load', loadDashboardAccess);
+  </script>
+</body>
+</html>

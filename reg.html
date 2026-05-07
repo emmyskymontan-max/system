@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cobanga School - Register</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+     background: linear-gradient(135deg, #58585a, #111111);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .page {
+      width: min(1200px, 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: stretch;
+      min-height: 620px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0e;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+      min-height: 610px;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.55));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      color: #f8fafc;
+    }
+
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-brand img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .hero-text {
+      font-size: 2.6rem;
+      line-height: 1.05;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      max-width: 420px;
+      font-size: 1rem;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+
+    .card {
+      
+      background: #eceef1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 42px 34px;
+      min-height: 100%;
+    }
+
+    .card-inner {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .card-logo {
+      width: 108px;
+      height: 108px;
+      border-radius: 18px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-logo img {
+      width: 74px;
+      height: auto;
+    }
+
+    .card-title {
+      width: 100%;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .field {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #111827;
+      text-align: center;
+    }
+
+    .field input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-size: 1rem;
+    }
+
+    .button-row {
+      width: 100%;
+      display: flex;
+      gap: 18px;
+    }
+
+    .button {
+      flex: 1;
+      border: 0;
+      border-radius: 15px;
+      padding: 16px 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .button.green {
+      background: #10b981;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-image">
+        <img src="c:\Users\EMMY\Downloads\c778233d-93f9-4b4a-becb-fb0c90289489.png" alt="School building" />
+      </div>
+      <div class="hero-content">
+        <div class="hero-brand">
+      
+          <div>
+            <div style="font-size:0.9rem; text-transform: uppercase; letter-spacing: 0.18em; opacity:0.85; color: #0d0d0e; background-color: #d1d5db;" id="nan">
+              <p> THIS IS THE SYSTEM THAT CONNECTS STUDENTS AND TEACHERS</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-text"></div>
+        <p class="hero-subtitle">
+        
+        </p>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="card-inner">
+        <div class="card-logo">
+          <img src="c:\Users\EMMY\Downloads\cobanga.png" alt="Cobanga badge" />
+        </div>
+        <div class="card-title">Register</div>
+        <form id="registerForm">
+          <div class="field">
+            <label>USERNAME</label>
+            <input type="text" placeholder="Enter your username" required id="regUsername" />
+          </div>
+          <div class="field">
+            <label>EMAIL</label>
+            <input type="email" placeholder="Enter your email" required id="regEmail" />
+          </div>
+          <div class="field">
+            <label>PASSWORD</label>
+            <input type="password" placeholder="Enter your password" required id="regPassword" />
+          </div>
+          <div class="field">
+            <label>CONFIRM PASSWORD</label>
+            <input type="password" placeholder="Confirm your password" required id="regConfirmPassword" />
+          </div>
+          <div class="button-row">
+          a
+          <a href="">  <button type="submit" class="button green" onclick="registerUser()">REGISTER</button></a>
+            <button class="button blue"><a href="login.html">BACK TO LOGIN</a></button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const username = document.querySelector('input[placeholder="Enter your username"]').value;
+      const email = document.querySelector('input[placeholder="Enter your email"]').value;
+      const password = document.querySelector('input[placeholder="Enter your password"]').value;
+      const confirmPassword = document.querySelector('input[placeholder="Confirm your password"]').value;
+      
+      if (password !== confirmPassword) {
+        alert('Passwords do not match');
+        return;
+      }
+      
+      // Store in localStorage
+      let users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+      users.push({
+        name: username,
+        email: email,
+        registrationDate: new Date().toISOString().split('T')[0]
+      });
+      localStorage.setItem('registeredUsers', JSON.stringify(users));
+      
+      alert('Registration successful!');
+      // Reset form
+      this.reset();
+    });
+    function registerUser() {
+  const username = document.getElementById('regUsername').value;
+  const password = document.getElementById('regPassword').value;
+
+  if (username === '' || password === '') {
+    alert("Fill all fields");
+    return;
+  }
+
+  localStorage.setItem('registeredUsername', username);
+  localStorage.setItem('registeredPassword', password);
+
+  alert("Registered successfully!");
+  window.location.href = "login.html";
+}
+function registerUser() {
+  const username = document.getElementById('regUsername').value.trim();
+  const password = document.getElementById('regPassword').value.trim();
+
+  // Check if fields are empty
+  if (username === '' || password === '') {
+    alert("Please fill all fields before registering!");
+    return; // Ihagarika function
+  }
+
+  // Save user
+  localStorage.setItem('registeredUsername', username);
+  localStorage.setItem('registeredPassword', password);
+
+  alert("Registered successfully!");
+
+  // Redirect to login (NOT dashboard)
+  window.location.href = "dash.html";
+}
+function registerUser() {
+  const username = document.getElementById('regUsername').value.trim();
+  const password = document.getElementById('regPassword').value.trim();
+
+  if (username === '' || password === '') {
+    alert("Please fill all fields!");
+    return;
+  }
+
+  // Get all users (array)
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  // Check if user already exists
+  const userExists = users.find(user => user.username === username);
+  if (userExists) {
+    alert("Username already exists!");
+    return;
+  }
+
+  // Add new user
+  users.push({ username: username, password: password });
+
+  // Save back to localStorage
+  localStorage.setItem('users', JSON.stringify(users));
+
+  alert("Registered successfully!");
+
+  // Go to login page
+  window.location.href = "login.html";
+}
+  </script>
+</body>
+</html>
